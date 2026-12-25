@@ -11,15 +11,15 @@ jobs:
   page:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Set up Hugo
       uses: peaceiris/actions-hugo@v3
       with:
-        hugo-version: '0.160.1' # 0.161.0 and more require node >= 22
+        hugo-version: '0.173.1'
     - name: Build
       run: hugo --minify
     - name: Deploy
-      uses: cloudflare/wrangler-action@v3
+      uses: cloudflare/wrangler-action@v4
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -28,14 +28,14 @@ jobs:
   worker:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Set up Node
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
     - name: Run tests
       working-directory: worker
       run: npm test
     - name: Deploy
-      uses: cloudflare/wrangler-action@v3
+      uses: cloudflare/wrangler-action@v4
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
