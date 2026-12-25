@@ -8,7 +8,7 @@
   {{ $pageURL = site.BaseURL }}
 {{ end }}
 {{ $description := site.Params.description }}
-{{ with .Params.description }}
+{{ with .Description }}
   {{ $description = . }}
 {{ end }}
 {{ $image := "img/reivax.jpg" | absURL }}

@@ -13,7 +13,7 @@
 <section id="{{ $id }}"{{ if $isActive }} class="active"{{ end }}>
   <h2><a href="{{ $mono.RelPermalink }}" class="mono-link" data-title="{{ printf "%s — %s" $mono.Title site.Title }}">{{ $mono.Title }}</a></h2>
   <article{{ if not $isActive }} aria-hidden="true"{{ end }}>
-    <p>{{ $mono.Params.description }}</p>
+    <p>{{ $mono.Description }}</p>
     <audio controls="controls" preload="metadata" data-title="{{ $mono.Title }}">
       <source src="{{ $audioURL }}" type="audio/mpeg">
     </audio>
